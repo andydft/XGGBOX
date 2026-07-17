@@ -39,14 +39,15 @@ src="https://www.facebook.com/tr?id=1546606857134367&ev=PageView&noscript=1"
     --deep:#0a2115;
     --panel:#0f2c19;
     --panel-line:#2c5c33;
-    --yellow:#ffd400;
+    --yellow:#ffe600;
     --yellow-dim:#b38f00;
-    --blue:#0033a0;
+    --blue:#0057ff;
     --ice:#eafbe0;
     --steel:#84b087;
     --steel-dim:#3f6b42;
     --purple:#7b2ff7;
     --danger:#ff5050;
+    --neon:#39ff6a;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -128,20 +129,147 @@ src="https://www.facebook.com/tr?id=1546606857134367&ev=PageView&noscript=1"
   .hero-sub strong{color:var(--ice); font-weight:600;}
 
   .hero-ctas{margin-top:34px; display:flex; gap:14px; flex-wrap:wrap;}
+  @keyframes pulseglow{
+    0%,100%{box-shadow:0 0 0 1px rgba(255,230,0,0.6), 0 12px 30px -8px rgba(255,230,0,0.55);}
+    50%{box-shadow:0 0 0 1px rgba(255,230,0,0.9), 0 12px 40px -6px rgba(255,230,0,0.85);}
+  }
   .btn-primary{
-    background:linear-gradient(180deg, #ffe873, var(--yellow));
-    color:#04130a; font-weight:700; padding:17px 30px; border-radius:5px; text-decoration:none;
-    font-size:15px; letter-spacing:0.02em;
-    box-shadow:0 0 0 1px rgba(255,212,0,0.5), 0 12px 30px -8px rgba(255,212,0,0.5);
-    transition:transform .18s ease, box-shadow .18s ease;
+    background:linear-gradient(180deg, #fff375, var(--yellow));
+    color:#04130a; font-weight:700; padding:18px 32px; border-radius:6px; text-decoration:none;
+    font-size:16px; letter-spacing:0.02em;
+    animation:pulseglow 2.2s ease-in-out infinite;
+    transition:transform .15s ease;
     display:inline-flex; align-items:center; gap:8px;
   }
-  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 0 0 1px rgba(255,212,0,0.8), 0 16px 34px -8px rgba(255,212,0,0.7);}
+  .btn-primary:hover{transform:translateY(-2px) scale(1.02);}
   .btn-ghost{
-    padding:17px 24px; border-radius:5px; border:1px solid var(--panel-line); color:var(--ice); text-decoration:none;
-    font-size:15px; display:inline-flex; align-items:center; gap:8px; transition:all .18s ease;
+    padding:18px 26px; border-radius:6px; border:2px solid var(--panel-line); color:var(--ice); text-decoration:none;
+    font-size:16px; font-weight:600; display:inline-flex; align-items:center; gap:8px; transition:all .18s ease;
   }
-  .btn-ghost:hover{border-color:var(--yellow-dim); background:rgba(255,212,0,0.06);}
+  .btn-ghost:hover{border-color:var(--yellow-dim); background:rgba(255,230,0,0.06);}
+  @media (prefers-reduced-motion: reduce){ .btn-primary{animation:none;} }
+
+  /* ---------- sticker / hype elements ---------- */
+  @keyframes blinkTag{
+    0%,60%{opacity:1;}
+    80%{opacity:.35;}
+    100%{opacity:1;}
+  }
+  .sticker{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    font-size:12px;
+    letter-spacing:0.02em;
+    background:var(--yellow);
+    color:#04130a;
+    padding:6px 14px;
+    border-radius:4px;
+    transform:rotate(-3deg);
+    border:2px dashed #04130a;
+    box-shadow:3px 3px 0 rgba(0,0,0,0.35);
+    animation:blinkTag 1.8s ease-in-out infinite;
+  }
+  .sticker.blue{background:var(--blue); color:#fff; border-color:#001a4d;}
+  .sticker.purple{background:var(--purple); color:#fff; border-color:#3a0f7a; transform:rotate(3deg);}
+
+  /* ---------- countdown ---------- */
+  .countdown-box{
+    margin-top:20px;
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:rgba(255,80,80,0.1);
+    border:1px solid var(--danger);
+    border-radius:8px;
+    padding:12px 18px;
+  }
+  .countdown-label{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    font-size:12px;
+    color:#ffb0b0;
+    letter-spacing:0.02em;
+  }
+  .countdown-digits{
+    display:flex;
+    gap:6px;
+    font-family:'Anton', sans-serif;
+    font-size:20px;
+    color:#fff;
+  }
+  .countdown-digits span.unit{
+    background:#04130a;
+    border:1px solid var(--danger);
+    border-radius:4px;
+    padding:3px 7px;
+    min-width:34px;
+    text-align:center;
+  }
+  .countdown-digits .sep{
+    color:var(--danger);
+    align-self:center;
+  }
+
+  /* ---------- FOMO live purchase toast ---------- */
+  #fomo-toast{
+    position:fixed;
+    left:16px;
+    bottom:16px;
+    z-index:60;
+    background:var(--panel);
+    border:1px solid var(--panel-line);
+    border-left:4px solid var(--neon);
+    border-radius:8px;
+    padding:12px 16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    max-width:300px;
+    box-shadow:0 14px 34px -10px rgba(0,0,0,0.6);
+    transform:translateY(140%);
+    opacity:0;
+    transition:transform .45s cubic-bezier(.34,1.56,.64,1), opacity .35s ease;
+  }
+  #fomo-toast.show{ transform:translateY(0); opacity:1; }
+  #fomo-toast .fomo-dot{
+    width:9px; height:9px; border-radius:50%; background:var(--neon); flex-shrink:0;
+    box-shadow:0 0 8px var(--neon);
+  }
+  #fomo-toast .fomo-text{ font-size:12.5px; color:var(--ice); line-height:1.4; }
+  #fomo-toast .fomo-text b{ color:var(--yellow); }
+  #fomo-toast .fomo-time{ font-family:'JetBrains Mono', monospace; font-size:10px; color:var(--steel); margin-top:2px; }
+
+  /* ---------- mobile sticky buy bar ---------- */
+  #mobile-buybar{
+    display:none;
+  }
+  @media (max-width:760px){
+    #mobile-buybar{
+      display:flex;
+      position:fixed;
+      left:0; right:0; bottom:0;
+      z-index:50;
+      background:rgba(4,19,10,0.96);
+      backdrop-filter:blur(8px);
+      border-top:1px solid var(--panel-line);
+      padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    #mobile-buybar .mb-price{ font-family:'Anton', sans-serif; color:var(--yellow); font-size:20px; line-height:1; }
+    #mobile-buybar .mb-price span{ display:block; font-family:'JetBrains Mono', monospace; font-size:9px; color:var(--steel); text-transform:uppercase; }
+    #mobile-buybar a{
+      background:linear-gradient(180deg, #fff375, var(--yellow));
+      color:#04130a; font-weight:700; padding:14px 22px; border-radius:6px; text-decoration:none;
+      font-size:14px; white-space:nowrap; animation:pulseglow 2.2s ease-in-out infinite;
+    }
+    body{ padding-bottom:78px; }
+    .btn-primary, .btn-ghost{ padding:19px 28px; font-size:16px; }
+  }
 
   .price-row{margin-top:26px; display:flex; align-items:baseline; gap:12px;}
   .price-old{font-family:'JetBrains Mono', monospace; color:var(--steel-dim); text-decoration:line-through; font-size:16px;}
@@ -165,10 +293,13 @@ src="https://www.facebook.com/tr?id=1546606857134367&ev=PageView&noscript=1"
     box-shadow:0 20px 50px -20px rgba(255,212,0,0.25);
   }
   .plan-tag{
-    position:absolute; top:-12px; left:28px;
+    position:absolute; top:-14px; left:24px;
     background:var(--yellow); color:#04130a;
-    font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700;
-    padding:4px 12px; border-radius:20px; letter-spacing:0.04em; text-transform:uppercase;
+    font-family:'Anton', sans-serif; font-size:12px; text-transform:uppercase;
+    padding:5px 14px; border-radius:4px; letter-spacing:0.02em;
+    transform:rotate(-4deg);
+    border:2px dashed #04130a;
+    box-shadow:3px 3px 0 rgba(0,0,0,0.35);
   }
   .plan-name{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--steel); text-transform:uppercase; letter-spacing:0.06em;}
   .plan-price{font-family:'Anton', sans-serif; font-size:44px; color:#fff; margin-top:10px; line-height:1;}
@@ -320,21 +451,28 @@ src="https://www.facebook.com/tr?id=1546606857134367&ev=PageView&noscript=1"
   </div>
 </header>
 
-<section class="hero">
+<section class="hero" id="hero">
   <div>
     <div class="badge-row">
       <span class="badge hot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px; margin-right:4px;"><polyline points="20 6 9 17 4 12"></polyline></svg>Entrega imediata</span>
       <span class="badge">100% dublado PT-BR</span>
       <span class="badge">+18 anos</span>
+      <span class="sticker">Só hoje</span>
     </div>
     <h1 class="hero-title">O GTA COM<br>A CARA DO <span class="g">BRASIL</span></h1>
     <p class="hero-sub">
-      Missões, rádios, veículos e cenários <strong>totalmente brasileiros</strong>. Um mundo aberto dublado em português,
+      Missões, rádios, veículos e cenários <strong>totalmente brasileiros</strong>. Baixa, instala e já era —
       com o funk tocando no rádio e as ruas com a cara da favela real.
     </p>
     <div class="hero-ctas">
       <a href="#planos" class="btn-primary">Ver planos e preços →</a>
       <a href="#seguranca" class="btn-ghost">Ver garantias</a>
+    </div>
+    <div class="countdown-box">
+      <span class="countdown-label">Oferta acaba em</span>
+      <div class="countdown-digits" id="countdown-hero">
+        <span class="unit" id="cd-h">--</span><span class="sep">:</span><span class="unit" id="cd-m">--</span><span class="sep">:</span><span class="unit" id="cd-s">--</span>
+      </div>
     </div>
     <div class="price-row">
       <span class="price-new">A partir de R$ 5,00</span>
@@ -367,7 +505,7 @@ src="https://www.facebook.com/tr?id=1546606857134367&ev=PageView&noscript=1"
 
     <div class="plan-card highlight">
       <div class="plan-tag">Mais vendido</div>
-      <div class="plan-name">Pacote completo</div>
+      <div class="plan-name">Pacote completo · 7 jogos</div>
       <div class="plan-price">R$ 15,00<span>único</span></div>
       <ul class="plan-list">
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>GTA Brasil</li>
@@ -377,15 +515,18 @@ src="https://www.facebook.com/tr?id=1546606857134367&ev=PageView&noscript=1"
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>God of War 2</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Need for Speed Carbon</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Super Bomba Patch 2026</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Tutorial completo incluso</li>
       </ul>
+      <div style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--panel-line); display:flex; align-items:center; gap:9px; font-size:13px; color:var(--yellow);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        + Tutorial completo incluso (bônus)
+      </div>
       <!-- CHECKOUT_LINK: plano-completo -->
       <a href="https://go.perfectpay.com.br/PPU38CQEBSO" class="btn-primary" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:15.00,currency:'BRL',content_name:'GTA Brasil - Pacote Completo'});}">Quero o pacote completo →</a>
     </div>
   </div>
 </section>
 
-<section>
+<section id="features">
   <div class="section-eyebrow">O que vem no jogo</div>
   <h2 class="section-title">Cada detalhe pensado pra parecer o Brasil de verdade.</h2>
   <p class="section-desc">Do rádio ao mapa, tudo foi adaptado — não é só uma pintura por cima, é outro jogo.</p>
@@ -453,7 +594,7 @@ src="https://www.facebook.com/tr?id=1546606857134367&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section>
+<section id="como-funciona">
   <div class="section-eyebrow">Como funciona</div>
   <h2 class="section-title">Da compra até a primeira missão.</h2>
 
@@ -489,7 +630,7 @@ src="https://www.facebook.com/tr?id=1546606857134367&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section>
+<section id="faq">
   <div class="section-eyebrow">Dúvidas frequentes</div>
   <h2 class="section-title">Antes de comprar, tira suas dúvidas.</h2>
 
@@ -525,6 +666,110 @@ src="https://www.facebook.com/tr?id=1546606857134367&ev=PageView&noscript=1"
   GTA BRASIL — CONTEÚDO FAN-MADE, NÃO OFICIAL E SEM VÍNCULO COM ROCKSTAR GAMES.
   <p>Compra 100% segura · Suporte dedicado · Produto digital, uso pessoal.</p>
 </footer>
+
+<!-- Barra fixa de compra (mobile) -->
+<div id="mobile-buybar">
+  <div class="mb-price">R$ 5,00<span>a partir de</span></div>
+  <a href="#planos" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:5.00,currency:'BRL',content_name:'GTA Brasil - Barra fixa mobile'});}">Comprar agora →</a>
+</div>
+
+<!-- Notificação de compra ao vivo (prova social) -->
+<div id="fomo-toast">
+  <span class="fomo-dot"></span>
+  <div>
+    <div class="fomo-text" id="fomo-text"><b>Alguém</b> acabou de comprar</div>
+    <div class="fomo-time" id="fomo-time">agora mesmo</div>
+  </div>
+</div>
+
+<script>
+/* ---------- Contador regressivo real (reseta à meia-noite) ---------- */
+(function(){
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    var now = new Date();
+    var end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+    var diff = Math.max(0, end - now);
+    var h = Math.floor(diff / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    var eh = document.getElementById('cd-h');
+    var em = document.getElementById('cd-m');
+    var es = document.getElementById('cd-s');
+    if(eh){ eh.textContent = pad(h); em.textContent = pad(m); es.textContent = pad(s); }
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+/* ---------- Notificação de compra ao vivo (dados fictícios ilustrativos) ---------- */
+(function(){
+  var nomes = ["Lucas","Gabriel","Matheus","Kauã","Bruno","Rafael","Thiago","Felipe","Enzo","Guilherme","Vitor","João","Pedro","Yasmin","Ana","Beatriz"];
+  var cidades = ["São Paulo","Rio de Janeiro","Belo Horizonte","Salvador","Fortaleza","Recife","Curitiba","Porto Alegre","Brasília","Manaus","Goiânia"];
+  var planos = ["GTA Brasil","o Pacote Completo"];
+  var toast = document.getElementById('fomo-toast');
+  var textEl = document.getElementById('fomo-text');
+  var timeEl = document.getElementById('fomo-time');
+
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+  function showToast(){
+    var nome = pick(nomes);
+    var cidade = pick(cidades);
+    var plano = pick(planos);
+    var minutos = Math.floor(Math.random()*14) + 1;
+    textEl.innerHTML = '<b>'+nome+'</b>, de '+cidade+', comprou '+plano;
+    timeEl.textContent = 'há '+minutos+' minuto'+(minutos>1?'s':'');
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 5500);
+  }
+
+  // primeira notificação depois de um tempinho, depois em intervalos aleatórios
+  setTimeout(showToast, 4000);
+  setInterval(function(){ showToast(); }, 14000 + Math.random()*9000);
+})();
+
+/* ---------- Rastreamento de seção para o Pixel (mostra exatamente onde a pessoa para/lê) ---------- */
+(function(){
+  if(!window.fbq) return;
+  var vistos = {};
+  var secoes = document.querySelectorAll('section[id]');
+  if(!('IntersectionObserver' in window) || secoes.length === 0) return;
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var id = entry.target.id;
+      if(entry.isIntersecting && !vistos[id]){
+        vistos[id] = true;
+        fbq('trackCustom', 'ViewSection', { section: id, page: 'gta-brasil-landing' });
+      }
+    });
+  }, { threshold: 0.5 }); // considera "visto" quando 50% da seção está na tela
+
+  secoes.forEach(function(s){ observer.observe(s); });
+})();
+
+/* ---------- Profundidade de rolagem (25/50/75/100%) para o Pixel ---------- */
+(function(){
+  if(!window.fbq) return;
+  var marcos = [25, 50, 75, 100];
+  var enviados = {};
+
+  function checarScroll(){
+    var alturaTotal = document.documentElement.scrollHeight - window.innerHeight;
+    if(alturaTotal <= 0) return;
+    var percentual = Math.round((window.scrollY / alturaTotal) * 100);
+    marcos.forEach(function(marco){
+      if(percentual >= marco && !enviados[marco]){
+        enviados[marco] = true;
+        fbq('trackCustom', 'ScrollDepth', { percent: marco, page: 'gta-brasil-landing' });
+      }
+    });
+  }
+
+  window.addEventListener('scroll', checarScroll, { passive: true });
+})();
+</script>
 
 </body>
 </html>
