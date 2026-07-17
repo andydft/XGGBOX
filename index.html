@@ -3,673 +3,369 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XGGBOX — Seu PS2 no bolso</title>
+<title>Wallpapers GTA Brasil — XGGBOX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --void:#040914;
-    --deep:#081231;
-    --panel:#0c1a3d;
-    --panel-line:#1c3266;
-    --ps2-blue:#0b3fae;
-    --electric:#3fd0ff;
-    --electric-dim:#1b7fa8;
-    --ice:#dbeeff;
-    --steel:#7d96c2;
-    --steel-dim:#3f5182;
-    --warn:#ffb545;
+    --void:#04130a;
+    --deep:#0a2115;
+    --panel:#0f2c19;
+    --panel-line:#2c5c33;
+    --electric:#ffd400;
+    --electric-dim:#b38f00;
+    --ice:#eafbe0;
+    --steel:#84b087;
+    --steel-dim:#3f6b42;
+    --sunset:#7b2ff7;
   }
-
   *{margin:0;padding:0;box-sizing:border-box;}
-
   html{scroll-behavior:smooth;}
-
-  body{
-    background:var(--void);
-    color:var(--ice);
-    font-family:'Chakra Petch', sans-serif;
-    overflow-x:hidden;
-  }
-
-  ::selection{background:var(--electric);color:var(--void);}
-
+  body{background:var(--void); color:var(--ice); font-family:'Chakra Petch', sans-serif; overflow-x:hidden;}
+  ::selection{background:var(--electric); color:var(--void);}
   a{color:inherit;}
-
   .mono{font-family:'JetBrains Mono', monospace;}
 
-  /* ---------- ambient background ---------- */
   .void-field{
-    position:fixed;
-    inset:0;
-    z-index:0;
+    position:fixed; inset:0; z-index:0;
     background:
-      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(63,208,255,0.10), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 85% 30%, rgba(11,63,174,0.35), transparent 60%),
-      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(11,63,174,0.25), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 15% 10%, rgba(255,212,0,0.10), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 90% 20%, rgba(0,51,160,0.35), transparent 60%),
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(0,51,160,0.22), transparent 60%),
       var(--void);
     pointer-events:none;
   }
-
   .grid-floor{
-    position:fixed;
-    left:0; right:0; bottom:0;
-    height:45vh;
-    z-index:0;
-    background-image:
-      linear-gradient(rgba(63,208,255,0.09) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(63,208,255,0.09) 1px, transparent 1px);
-    background-size:48px 48px;
+    position:fixed; left:0; right:0; bottom:0; height:40vh; z-index:0;
+    background-image:linear-gradient(rgba(255,212,0,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,212,0,0.08) 1px, transparent 1px);
+    background-size:46px 46px;
     -webkit-mask-image:linear-gradient(to top, black, transparent);
     mask-image:linear-gradient(to top, black, transparent);
-    transform:perspective(400px) rotateX(55deg);
-    transform-origin:bottom;
-    opacity:.5;
-    pointer-events:none;
+    transform:perspective(400px) rotateX(55deg); transform-origin:bottom; opacity:.5; pointer-events:none;
   }
 
-  @keyframes drift{
-    0%{transform:translate3d(0,0,0) scale(1);}
-    50%{transform:translate3d(-20px,-30px,0) scale(1.08);}
-    100%{transform:translate3d(0,0,0) scale(1);}
-  }
-  @keyframes drift2{
-    0%{transform:translate3d(0,0,0) scale(1);}
-    50%{transform:translate3d(30px,20px,0) scale(0.94);}
-    100%{transform:translate3d(0,0,0) scale(1);}
-  }
+  section{position:relative; z-index:1; max-width:1040px; margin:0 auto; padding:88px 24px;}
 
-  .orb{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(2px);
-    pointer-events:none;
-  }
-  .orb1{
-    width:220px;height:220px; top:8%; left:8%;
-    background:radial-gradient(circle at 35% 30%, #7fe6ff, #0b3fae 60%, transparent 75%);
-    opacity:.55;
-    animation:drift 14s ease-in-out infinite;
-  }
-  .orb2{
-    width:140px;height:140px; top:22%; right:12%;
-    background:radial-gradient(circle at 35% 30%, #bdf3ff, #133a8f 60%, transparent 75%);
-    opacity:.4;
-    animation:drift2 11s ease-in-out infinite;
-  }
-  .orb3{
-    width:90px;height:90px; top:55%; left:20%;
-    background:radial-gradient(circle at 35% 30%, #8fe9ff, #0a2a77 60%, transparent 75%);
-    opacity:.35;
-    animation:drift 9s ease-in-out infinite reverse;
-  }
-
-  /* ---------- layout shell ---------- */
-  section{
-    position:relative;
-    z-index:1;
-    max-width:960px;
-    margin:0 auto;
-    padding:96px 24px;
-  }
-
-  header.topbar{
-    position:sticky;
-    top:0;
-    z-index:10;
-    backdrop-filter:blur(10px);
-    background:rgba(4,9,20,0.6);
-    border-bottom:1px solid var(--panel-line);
-  }
-  .topbar-inner{
-    max-width:960px;
-    margin:0 auto;
-    padding:16px 24px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-  }
-  .brand{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-weight:700;
-    letter-spacing:0.08em;
-    font-size:15px;
-  }
-  .brand-dot{
-    width:10px;height:10px;border-radius:2px;
-    background:var(--electric);
-    box-shadow:0 0 12px var(--electric);
-  }
-  .topbar-cta{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    padding:9px 16px;
-    border:1px solid var(--electric-dim);
-    border-radius:3px;
-    color:var(--electric);
-    text-decoration:none;
-    letter-spacing:0.04em;
-    transition:all .2s ease;
-  }
-  .topbar-cta:hover{background:rgba(63,208,255,0.12); border-color:var(--electric);}
+  header.topbar{position:sticky; top:0; z-index:20; backdrop-filter:blur(10px); background:rgba(4,9,20,0.65); border-bottom:1px solid var(--panel-line);}
+  .topbar-inner{max-width:1040px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between;}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:0.08em; font-size:15px;}
+  .brand-dot{width:10px; height:10px; border-radius:2px; background:var(--electric); box-shadow:0 0 12px var(--electric);}
+  .topbar-cta{font-family:'JetBrains Mono', monospace; font-size:12px; padding:9px 16px; border:1px solid var(--electric-dim); border-radius:3px; color:var(--electric); text-decoration:none; letter-spacing:0.04em; transition:all .2s ease;}
+  .topbar-cta:hover{background:rgba(255,212,0,0.12); border-color:var(--electric);}
 
   /* ---------- hero ---------- */
-  .hero{
-    padding-top:120px;
-    padding-bottom:80px;
-    text-align:left;
-  }
-  .boot-label{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.18em;
-    color:var(--electric);
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:28px;
-    text-transform:uppercase;
-  }
-  .boot-label::before{
-    content:"";
-    width:22px;height:1px;
-    background:var(--electric);
-  }
+  .hero{padding-top:100px; padding-bottom:20px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;}
+  .boot-label{font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.18em; color:var(--electric); display:flex; align-items:center; gap:10px; margin-bottom:26px; text-transform:uppercase;}
+  .boot-label::before{content:""; width:22px; height:1px; background:var(--electric);}
   .blink{animation:blink 1.4s steps(1) infinite;}
   @keyframes blink{50%{opacity:0;}}
 
-  h1.hero-title{
-    font-size:clamp(46px, 9vw, 92px);
-    font-weight:700;
-    line-height:0.95;
-    letter-spacing:-0.01em;
-    background:linear-gradient(180deg, #ffffff 0%, #bcdcff 55%, #3fd0ff 100%);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    text-shadow:0 0 60px rgba(63,208,255,0.25);
-  }
-  .hero-sub{
-    margin-top:26px;
-    max-width:520px;
-    font-size:18px;
-    line-height:1.6;
-    color:var(--steel);
-  }
+  h1.hero-title{font-size:clamp(38px, 6vw, 64px); font-weight:700; line-height:0.98; letter-spacing:-0.01em;
+    background:linear-gradient(180deg, #ffffff 0%, #e7ffb8 55%, #ffd400 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 0 60px rgba(255,212,0,0.25);}
+  .hero-sub{margin-top:22px; max-width:460px; font-size:17px; line-height:1.6; color:var(--steel);}
   .hero-sub strong{color:var(--ice); font-weight:600;}
 
-  .hero-ctas{
-    margin-top:42px;
-    display:flex;
-    gap:14px;
-    flex-wrap:wrap;
-  }
-  .btn-primary{
-    background:linear-gradient(180deg, #4fdcff, #0b3fae);
-    color:#03060f;
-    font-weight:700;
-    padding:16px 30px;
-    border-radius:4px;
-    text-decoration:none;
-    font-size:15px;
-    letter-spacing:0.02em;
-    box-shadow:0 0 0 1px rgba(63,208,255,0.5), 0 10px 30px -8px rgba(63,208,255,0.55);
-    transition:transform .18s ease, box-shadow .18s ease;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-  }
-  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 0 0 1px rgba(63,208,255,0.8), 0 16px 34px -8px rgba(63,208,255,0.7);}
-  .btn-ghost{
-    padding:16px 26px;
-    border-radius:4px;
-    border:1px solid var(--panel-line);
-    color:var(--ice);
-    text-decoration:none;
-    font-size:15px;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    transition:all .18s ease;
-  }
-  .btn-ghost:hover{border-color:var(--electric-dim); background:rgba(63,208,255,0.06);}
+  .hero-ctas{margin-top:36px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{background:linear-gradient(180deg, #ffe873, #0033a0); color:#06180a; font-weight:700; padding:16px 28px; border-radius:4px; text-decoration:none; font-size:15px; letter-spacing:0.02em; box-shadow:0 0 0 1px rgba(255,212,0,0.5), 0 10px 30px -8px rgba(255,212,0,0.55); transition:transform .18s ease, box-shadow .18s ease; display:inline-flex; align-items:center; gap:8px;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 0 0 1px rgba(255,212,0,0.8), 0 16px 34px -8px rgba(255,212,0,0.7);}
+  .btn-ghost{padding:16px 24px; border-radius:4px; border:1px solid var(--panel-line); color:var(--ice); text-decoration:none; font-size:15px; display:inline-flex; align-items:center; gap:8px; transition:all .18s ease;}
+  .btn-ghost:hover{border-color:var(--electric-dim); background:rgba(255,212,0,0.06);}
 
-  .hero-strip{
-    margin-top:64px;
-    display:flex;
-    gap:0;
-    border-top:1px solid var(--panel-line);
-    border-bottom:1px solid var(--panel-line);
-  }
-  .strip-item{
-    flex:1;
-    padding:18px 20px;
-    border-right:1px solid var(--panel-line);
-    font-family:'JetBrains Mono', monospace;
-  }
+  .hero-strip{margin-top:52px; display:flex; border-top:1px solid var(--panel-line); border-bottom:1px solid var(--panel-line);}
+  .strip-item{flex:1; padding:16px 18px; border-right:1px solid var(--panel-line); font-family:'JetBrains Mono', monospace;}
   .strip-item:last-child{border-right:none;}
-  .strip-num{font-size:22px; font-weight:700; color:var(--electric);}
-  .strip-label{font-size:11px; color:var(--steel); letter-spacing:0.05em; margin-top:4px; text-transform:uppercase;}
+  .strip-num{font-size:20px; font-weight:700; color:var(--electric);}
+  .strip-label{font-size:10.5px; color:var(--steel); letter-spacing:0.05em; margin-top:4px; text-transform:uppercase;}
+
+  /* ---------- phone mockup showcase ---------- */
+  .phone-stage{position:relative; height:520px; display:flex; align-items:center; justify-content:center;}
+  .phone{
+    position:absolute;
+    width:200px; height:410px;
+    border-radius:26px;
+    border:6px solid #0a1f10;
+    background:#000;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,212,0,0.15);
+    overflow:hidden;
+  }
+  .phone::after{
+    content:""; position:absolute; top:10px; left:50%; transform:translateX(-50%);
+    width:44px; height:6px; border-radius:4px; background:#0a1f10; z-index:3;
+  }
+  .phone-a{transform:rotate(-9deg) translate(-64px, 6px); z-index:1; opacity:.85;}
+  .phone-b{transform:rotate(4deg) translate(58px, -14px); z-index:2; opacity:.92;}
+  .phone-c{transform:translate(-4px, 26px) scale(1.06); z-index:3;}
+
+  .wall-art{width:100%; height:100%; position:relative;}
+  .wall-art svg{width:100%; height:100%; display:block;}
 
   /* ---------- section headers ---------- */
-  .section-eyebrow{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    color:var(--electric);
-    letter-spacing:0.16em;
-    text-transform:uppercase;
-    margin-bottom:14px;
-  }
-  h2.section-title{
-    font-size:clamp(28px, 4vw, 40px);
-    font-weight:700;
-    letter-spacing:-0.01em;
-    color:#fff;
-    max-width:560px;
-  }
-  .section-desc{
-    margin-top:14px;
-    color:var(--steel);
-    max-width:560px;
-    line-height:1.6;
-    font-size:16px;
-  }
+  .section-eyebrow{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--electric); letter-spacing:0.16em; text-transform:uppercase; margin-bottom:14px;}
+  h2.section-title{font-size:clamp(26px, 4vw, 38px); font-weight:700; letter-spacing:-0.01em; color:#fff; max-width:560px;}
+  .section-desc{margin-top:14px; color:var(--steel); max-width:560px; line-height:1.6; font-size:16px;}
 
-  /* ---------- install steps (real sequence) ---------- */
-  .steps{
-    margin-top:56px;
-    display:flex;
-    flex-direction:column;
-  }
-  .step{
-    display:grid;
-    grid-template-columns:80px 1fr;
-    gap:24px;
-    padding:30px 0;
-    border-top:1px solid var(--panel-line);
-    position:relative;
-  }
+  /* ---------- gallery grid ---------- */
+  .gallery{margin-top:52px; display:grid; grid-template-columns:repeat(4, 1fr); gap:16px;}
+  .gtile{border-radius:10px; overflow:hidden; border:1px solid var(--panel-line); aspect-ratio:9/16; position:relative; background:var(--panel);}
+  .gtile svg{width:100%; height:100%; display:block;}
+  .gtile .gtag{position:absolute; bottom:10px; left:10px; font-family:'JetBrains Mono', monospace; font-size:10px; color:var(--ice); background:rgba(4,9,20,0.55); padding:3px 8px; border-radius:3px; letter-spacing:0.04em; backdrop-filter:blur(4px);}
+  .gtile.wide{grid-column:span 2; aspect-ratio:16/10;}
+
+  /* ---------- feature list ---------- */
+  .features{margin-top:56px; display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--panel-line); border:1px solid var(--panel-line); border-radius:8px; overflow:hidden;}
+  .feature{background:var(--deep); padding:26px 22px;}
+  .feature-icon{width:34px; height:34px; border-radius:7px; background:rgba(255,212,0,0.12); border:1px solid var(--electric-dim); display:flex; align-items:center; justify-content:center; color:var(--electric); font-family:'JetBrains Mono', monospace; font-size:14px; font-weight:700; margin-bottom:16px;}
+  .feature h3{font-size:15px; color:#fff; margin-bottom:8px;}
+  .feature p{font-size:13.5px; color:var(--steel); line-height:1.55;}
+
+  /* ---------- how it works steps ---------- */
+  .steps{margin-top:52px; display:flex; flex-direction:column;}
+  .step{display:grid; grid-template-columns:70px 1fr; gap:22px; padding:26px 0; border-top:1px solid var(--panel-line);}
   .step:last-child{border-bottom:1px solid var(--panel-line);}
-  .step-num{
-    font-family:'JetBrains Mono', monospace;
-    font-size:32px;
-    font-weight:700;
-    color:var(--panel-line);
-    transition:color .25s ease;
-  }
+  .step-num{font-family:'JetBrains Mono', monospace; font-size:28px; font-weight:700; color:var(--panel-line); transition:color .25s ease;}
   .step:hover .step-num{color:var(--electric);}
-  .step-title{
-    font-size:18px;
-    font-weight:600;
-    color:#fff;
-    margin-bottom:8px;
-  }
-  .step-body{
-    color:var(--steel);
-    line-height:1.65;
-    font-size:15px;
-    max-width:560px;
-  }
-  .step-link{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    margin-top:12px;
-    font-family:'JetBrains Mono', monospace;
-    font-size:13px;
-    color:var(--electric);
-    text-decoration:none;
-    border-bottom:1px solid var(--electric-dim);
-    padding-bottom:2px;
-  }
-  .step-link:hover{color:#fff; border-color:#fff;}
-
-  /* ---------- video callout ---------- */
-  .video-card{
-    margin-top:56px;
-    border:1px solid var(--panel-line);
-    border-radius:8px;
-    padding:32px;
-    background:linear-gradient(160deg, rgba(11,63,174,0.18), rgba(4,9,20,0.4));
-    display:flex;
-    align-items:center;
-    gap:24px;
-    flex-wrap:wrap;
-  }
-  .play-badge{
-    width:56px;height:56px;
-    border-radius:50%;
-    background:var(--electric);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-shrink:0;
-    box-shadow:0 0 24px rgba(63,208,255,0.5);
-  }
-  .play-badge::after{
-    content:"";
-    border-left:14px solid var(--void);
-    border-top:9px solid transparent;
-    border-bottom:9px solid transparent;
-    margin-left:4px;
-  }
-  .video-text h3{font-size:18px; color:#fff; margin-bottom:6px;}
-  .video-text p{color:var(--steel); font-size:14px;}
-  .video-card > a.step-link{margin-left:auto; margin-top:0; white-space:nowrap;}
-
-  /* ---------- game feature panel ---------- */
-  .panel{
-    margin-top:56px;
-    border:1px solid var(--panel-line);
-    border-radius:8px;
-    overflow:hidden;
-    background:var(--panel);
-  }
-  .panel-head{
-    padding:28px 32px;
-    border-bottom:1px solid var(--panel-line);
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    gap:20px;
-    flex-wrap:wrap;
-  }
-  .panel-tag{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    color:var(--void);
-    background:var(--electric);
-    padding:4px 9px;
-    border-radius:3px;
-    letter-spacing:0.06em;
-    font-weight:700;
-  }
-  .panel-title{
-    font-size:24px;
-    font-weight:700;
-    color:#fff;
-    margin-top:12px;
-  }
-  .panel-body{
-    padding:28px 32px 32px;
-  }
-  .panel-body p{color:var(--steel); line-height:1.65; font-size:15px; max-width:600px;}
-
-  .mini-steps{
-    margin-top:26px;
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
-    gap:1px;
-    background:var(--panel-line);
-    border:1px solid var(--panel-line);
-    border-radius:6px;
-    overflow:hidden;
-  }
-  .mini-step{
-    background:var(--deep);
-    padding:18px;
-  }
-  .mini-step-num{
-    font-family:'JetBrains Mono', monospace;
-    color:var(--electric);
-    font-size:12px;
-    margin-bottom:8px;
-  }
-  .mini-step-text{font-size:13px; color:var(--ice); line-height:1.5;}
-
-  /* ---------- warning callout ---------- */
-  .warn-box{
-    margin-top:28px;
-    border-left:3px solid var(--warn);
-    background:rgba(255,181,69,0.08);
-    padding:18px 20px;
-    border-radius:0 6px 6px 0;
-    display:flex;
-    gap:14px;
-  }
-  .warn-icon{
-    font-family:'JetBrains Mono', monospace;
-    color:var(--warn);
-    font-weight:700;
-    font-size:13px;
-    flex-shrink:0;
-  }
-  .warn-box p{color:var(--ice); font-size:14px; line-height:1.6;}
-  .warn-box strong{color:var(--warn);}
+  .step-title{font-size:17px; font-weight:600; color:#fff; margin-bottom:6px;}
+  .step-body{color:var(--steel); line-height:1.6; font-size:14.5px; max-width:560px;}
 
   /* ---------- final cta ---------- */
-  .final-cta{
-    text-align:center;
-    padding:100px 24px;
-    border-top:1px solid var(--panel-line);
-  }
-  .final-cta h2{
-    font-size:clamp(32px, 6vw, 54px);
-    font-weight:700;
-    color:#fff;
-    max-width:640px;
-    margin:0 auto;
-    line-height:1.1;
-  }
-  .final-cta h2 span{
-    background:linear-gradient(90deg, #3fd0ff, #7fe6ff);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-  }
-  .final-cta p{
-    margin-top:18px;
-    color:var(--steel);
-    font-size:16px;
-  }
-  .final-cta .hero-ctas{
-    justify-content:center;
-    margin-top:36px;
-  }
+  .final-cta{text-align:center; padding:96px 24px; border-top:1px solid var(--panel-line);}
+  .final-cta h2{font-size:clamp(30px, 5.5vw, 50px); font-weight:700; color:#fff; max-width:620px; margin:0 auto; line-height:1.1;}
+  .final-cta h2 span{background:linear-gradient(90deg, #ffd400, #8dff6b); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .final-cta p{margin-top:16px; color:var(--steel); font-size:15px;}
+  .final-cta .hero-ctas{justify-content:center; margin-top:32px;}
 
-  footer{
-    border-top:1px solid var(--panel-line);
-    padding:32px 24px;
-    text-align:center;
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    color:var(--steel-dim);
-    position:relative;
-    z-index:1;
-  }
+  footer{border-top:1px solid var(--panel-line); padding:30px 24px; text-align:center; font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--steel-dim); position:relative; z-index:1;}
 
-  @media (max-width:640px){
-    .step{grid-template-columns:48px 1fr; gap:14px;}
-    .step-num{font-size:22px;}
-    .panel-head, .panel-body{padding:22px;}
-    .hero{padding-top:80px;}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr; gap:60px;}
+    .phone-stage{height:380px;}
+    .phone{width:150px; height:308px;}
+    .gallery{grid-template-columns:repeat(2, 1fr);}
+    .gtile.wide{grid-column:span 2;}
+    .features{grid-template-columns:1fr;}
   }
-
-  @media (prefers-reduced-motion: reduce){
-    .orb1, .orb2, .orb3{animation:none;}
-    .blink{animation:none;}
-  }
-
-  :focus-visible{
-    outline:2px solid var(--electric);
-    outline-offset:3px;
-  }
+  @media (prefers-reduced-motion: reduce){ .blink{animation:none;} }
+  :focus-visible{outline:2px solid var(--electric); outline-offset:3px;}
 </style>
 </head>
 <body>
 
 <div class="void-field"></div>
 <div class="grid-floor"></div>
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
-<div class="orb orb3"></div>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><span class="brand-dot"></span>XGGBOX</div>
-    <a href="#comprar" class="topbar-cta">COMPRAR ACESSO →</a>
+    <div class="brand"><span class="brand-dot"></span>XGGBOX WALLPAPERS</div>
+    <a href="#comprar" class="topbar-cta">BAIXAR PACOTE →</a>
   </div>
 </header>
 
 <section class="hero">
-  <div class="boot-label">SYSTEM READY <span class="blink">_</span></div>
-  <h1 class="hero-title">SEU PS2<br>NO BOLSO.</h1>
-  <p class="hero-sub">
-    <strong>XGGBOX</strong> transforma seu celular em um console de PlayStation 2. Sem emulação complicada,
-    sem gambiarra: só o console, a biblioteca e você. Baixe, extraia, jogue.
-  </p>
-  <div class="hero-ctas">
-    <a href="#comprar" class="btn-primary">Quero meu acesso →</a>
-    <a href="#instalacao" class="btn-ghost">Ver como instalar</a>
+  <div>
+    <div class="boot-label">PACOTE GTA BRASIL <span class="blink">_</span></div>
+    <h1 class="hero-title">SUA TELA<br>COM CARA DE<br>BRASIL.</h1>
+    <p class="hero-sub">
+      Um pacote de <strong>wallpapers exclusivos</strong> inspirados no universo do GTA Brasil: ruas, favelas, praia e pôr do sol,
+      em alta resolução e prontos pro seu celular ou desktop.
+    </p>
+    <div class="hero-ctas">
+      <a href="#comprar" class="btn-primary">Baixar pacote agora →</a>
+      <a href="#galeria" class="btn-ghost">Ver prévia</a>
+    </div>
+    <div class="hero-strip">
+      <div class="strip-item">
+        <div class="strip-num">30+</div>
+        <div class="strip-label">Wallpapers</div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-num">4K</div>
+        <div class="strip-label">Resolução</div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-num">2</div>
+        <div class="strip-label">Formatos: cel e PC</div>
+      </div>
+    </div>
   </div>
-  <div class="hero-strip">
-    <div class="strip-item">
-      <div class="strip-num">6</div>
-      <div class="strip-label">Passos até jogar</div>
+
+  <div class="phone-stage">
+    <div class="phone phone-a">
+      <div class="wall-art">
+        <svg viewBox="0 0 200 410" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#041007"/>
+              <stop offset="55%" stop-color="#0033a0"/>
+              <stop offset="100%" stop-color="#ffd400"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="410" fill="url(#skyA)"/>
+          <circle cx="150" cy="90" r="46" fill="#ffe9c7" opacity="0.85"/>
+          <polygon points="0,300 30,240 55,270 80,210 110,260 140,220 170,280 200,250 200,410 0,410" fill="#0a2013" opacity="0.9"/>
+          <polygon points="0,340 40,300 70,330 100,290 130,320 160,300 200,330 200,410 0,410" fill="#041007"/>
+        </svg>
+      </div>
     </div>
-    <div class="strip-item">
-      <div class="strip-num">PS2</div>
-      <div class="strip-label">Biblioteca completa</div>
+    <div class="phone phone-b">
+      <div class="wall-art">
+        <svg viewBox="0 0 200 410" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="skyB" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7b2ff7"/>
+              <stop offset="45%" stop-color="#0033a0"/>
+              <stop offset="100%" stop-color="#04130a"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="410" fill="url(#skyB)"/>
+          <rect x="0" y="300" width="200" height="110" fill="#072818" opacity="0.8"/>
+          <rect x="10" y="250" width="18" height="60" fill="#0a2013"/>
+          <rect x="40" y="230" width="18" height="80" fill="#0a2013"/>
+          <rect x="70" y="260" width="18" height="50" fill="#0a2013"/>
+          <rect x="150" y="240" width="18" height="70" fill="#0a2013"/>
+          <rect x="175" y="220" width="18" height="90" fill="#0a2013"/>
+        </svg>
+      </div>
     </div>
-    <div class="strip-item">
-      <div class="strip-num">100%</div>
-      <div class="strip-label">Mobile, sem PC</div>
+    <div class="phone phone-c">
+      <div class="wall-art">
+        <svg viewBox="0 0 200 410" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffd400"/>
+              <stop offset="50%" stop-color="#0033a0"/>
+              <stop offset="100%" stop-color="#041007"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="410" fill="url(#skyC)"/>
+          <path d="M0,260 Q50,220 100,255 T200,240 V410 H0 Z" fill="#0a2013" opacity="0.85"/>
+          <path d="M0,300 Q60,270 120,300 T200,290 V410 H0 Z" fill="#041007"/>
+          <circle cx="45" cy="90" r="30" fill="#eafbe0" opacity="0.9"/>
+        </svg>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="instalacao">
-  <div class="section-eyebrow">Guia de instalação</div>
-  <h2 class="section-title">Do zero ao primeiro jogo em seis passos.</h2>
-  <p class="section-desc">Leia com atenção antes de comprar. É simples, mas a ordem importa — cada passo prepara o próximo.</p>
+<section id="galeria">
+  <div class="section-eyebrow">Prévia da coleção</div>
+  <h2 class="section-title">Cada wallpaper conta um pedaço do mapa.</h2>
+  <p class="section-desc">Uma amostra do que vem no pacote — todas as artes seguem a mesma paleta pra combinar com o seu tema de sistema.</p>
+
+  <div class="gallery">
+    <div class="gtile wide">
+      <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd400"/><stop offset="100%" stop-color="#04130a"/></linearGradient></defs>
+        <rect width="320" height="200" fill="url(#g1)"/>
+        <polygon points="0,150 60,110 110,140 170,90 230,130 280,100 320,130 320,200 0,200" fill="#0a2013" opacity="0.9"/>
+      </svg>
+      <div class="gtag">skyline · noite</div>
+    </div>
+    <div class="gtile">
+      <svg viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7b2ff7"/><stop offset="100%" stop-color="#0033a0"/></linearGradient></defs>
+        <rect width="180" height="320" fill="url(#g2)"/>
+        <circle cx="90" cy="70" r="34" fill="#ffe9c7" opacity="0.85"/>
+      </svg>
+      <div class="gtag">pôr do sol</div>
+    </div>
+    <div class="gtile">
+      <svg viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04130a"/><stop offset="100%" stop-color="#0033a0"/></linearGradient></defs>
+        <rect width="180" height="320" fill="url(#g3)"/>
+        <rect x="20" y="200" width="16" height="90" fill="#0a2013"/>
+        <rect x="50" y="170" width="16" height="120" fill="#0a2013"/>
+        <rect x="80" y="220" width="16" height="70" fill="#0a2013"/>
+        <rect x="120" y="190" width="16" height="100" fill="#0a2013"/>
+      </svg>
+      <div class="gtag">favela</div>
+    </div>
+    <div class="gtile">
+      <svg viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd400"/><stop offset="100%" stop-color="#041007"/></linearGradient></defs>
+        <rect width="180" height="320" fill="url(#g4)"/>
+        <path d="M0,240 Q45,200 90,235 T180,220 V320 H0 Z" fill="#0a2013"/>
+      </svg>
+      <div class="gtag">praia</div>
+    </div>
+    <div class="gtile">
+      <svg viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0033a0"/><stop offset="100%" stop-color="#04130a"/></linearGradient></defs>
+        <rect width="180" height="320" fill="url(#g5)"/>
+        <circle cx="140" cy="60" r="22" fill="#eafbe0" opacity="0.8"/>
+        <rect x="10" y="180" width="14" height="110" fill="#0a2013"/>
+        <rect x="35" y="150" width="14" height="140" fill="#0a2013"/>
+        <rect x="60" y="200" width="14" height="90" fill="#0a2013"/>
+      </svg>
+      <div class="gtag">centro · madrugada</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-eyebrow">Por que baixar</div>
+  <h2 class="section-title">Feito pra encaixar no seu setup, não pra ser mais um fundo qualquer.</h2>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">4K</div>
+      <h3>Alta resolução</h3>
+      <p>Arquivos otimizados pra tela cheia sem perder nitidez, do celular mais simples ao monitor ultrawide.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">2x</div>
+      <h3>Cel e desktop</h3>
+      <p>Cada arte vem em dois recortes: vertical pro celular e horizontal pro PC. Sem cortar personagem ou logo.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">∞</div>
+      <h3>Atualizações incluídas</h3>
+      <p>Wallpapers novos entram no mesmo pacote conforme a coleção cresce, sem custo extra.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-eyebrow">Como instalar</div>
+  <h2 class="section-title">Do download até a tela de bloqueio.</h2>
 
   <div class="steps">
     <div class="step">
       <div class="step-num mono">01</div>
       <div>
-        <div class="step-title">Baixe o emulador</div>
-        <div class="step-body">O XGGBOX roda sobre o AetherSX2. Baixe o instalador direto no site oficial antes de qualquer outra coisa.</div>
-        <a class="step-link" href="https://aethersx2.com.br/" target="_blank" rel="noopener">aethersx2.com.br →</a>
+        <div class="step-title">Baixe o pacote</div>
+        <div class="step-body">Após a compra, você recebe um link com todos os wallpapers organizados em pastas por tema.</div>
       </div>
     </div>
-
     <div class="step">
       <div class="step-num mono">02</div>
       <div>
-        <div class="step-title">Instale o emulador</div>
-        <div class="step-body">Abra o APK baixado e instale normalmente. Se o Android pedir permissão para fontes desconhecidas, permita e conclua — é esperado, o app não vem da loja oficial.</div>
+        <div class="step-title">Escolha o formato certo</div>
+        <div class="step-body">Use a pasta "celular" pras imagens verticais e "desktop" pras horizontais — já vêm no tamanho certo, sem esticar.</div>
       </div>
     </div>
-
     <div class="step">
       <div class="step-num mono">03</div>
       <div>
-        <div class="step-title">Configure o emulador</div>
-        <div class="step-body">Abra o AetherSX2 e siga a configuração inicial. Escolha a pasta do celular onde os jogos (ISOs) vão ficar salvos — é nela que tudo vai acontecer daqui pra frente.</div>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num mono">04</div>
-      <div>
-        <div class="step-title">Baixe os jogos do XGGBOX</div>
-        <div class="step-body">Com o acesso liberado, baixe os jogos que quiser da sua biblioteca XGGBOX e salve-os na pasta que você escolheu no celular.</div>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num mono">05</div>
-      <div>
-        <div class="step-title">Adicione os jogos ao emulador</div>
-        <div class="step-body">No AetherSX2, aponte para a pasta onde os jogos foram salvos. Eles entram sozinhos na biblioteca — nenhum passo extra.</div>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num mono">06</div>
-      <div>
-        <div class="step-title">É só jogar</div>
-        <div class="step-body">Toque no jogo e comece. Se o aparelho pedir, ajuste gráficos e controles nas configurações do emulador até achar o ponto ideal de desempenho.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="video-card">
-    <div class="play-badge"></div>
-    <div class="video-text">
-      <h3>Prefere ver em vídeo?</h3>
-      <p>Acompanhe o processo completo, passo a passo, no tutorial em vídeo.</p>
-    </div>
-    <a class="step-link" href="https://www.youtube.com/watch?v=hiLiGYPuuBk" target="_blank" rel="noopener">Assistir tutorial →</a>
-  </div>
-</section>
-
-<section id="gta-brasil">
-  <div class="section-eyebrow">Na biblioteca</div>
-  <h2 class="section-title">GTA Brasil v1.2 — o clássico, com sotaque nacional.</h2>
-  <p class="section-desc">Um exemplo real do que te espera dentro do XGGBOX.</p>
-
-  <div class="panel">
-    <div class="panel-head">
-      <div>
-        <span class="panel-tag">PS2 · MOD BR</span>
-        <div class="panel-title">GTA Brasil v1.2</div>
-      </div>
-    </div>
-    <div class="panel-body">
-      <p>
-        Uma versão modificada do GTA San Andreas com veículos brasileiros, trilha sonora nacional,
-        texturas novas e uma leva de modificações exclusivas pra deixar a experiência mais brasileira.
-      </p>
-
-      <div class="mini-steps">
-        <div class="mini-step">
-          <div class="mini-step-num">01</div>
-          <div class="mini-step-text">Baixe o arquivo <span class="mono">.7z</span> do GTA Brasil v1.2.</div>
-        </div>
-        <div class="mini-step">
-          <div class="mini-step-num">02</div>
-          <div class="mini-step-text">Extraia com o ZArchiver ou outro descompactador de <span class="mono">.7z</span>.</div>
-        </div>
-        <div class="mini-step">
-          <div class="mini-step-num">03</div>
-          <div class="mini-step-text">Você vai ter um arquivo <span class="mono">.ISO</span> — esse é o jogo.</div>
-        </div>
-        <div class="mini-step">
-          <div class="mini-step-num">04</div>
-          <div class="mini-step-text">Mova o <span class="mono">.ISO</span> pra pasta dos seus jogos de PS2.</div>
-        </div>
-        <div class="mini-step">
-          <div class="mini-step-num">05</div>
-          <div class="mini-step-text">Abra o AetherSX2 nessa pasta — o jogo aparece sozinho.</div>
-        </div>
-        <div class="mini-step">
-          <div class="mini-step-num">06</div>
-          <div class="mini-step-text">Toque no ícone e jogue.</div>
-        </div>
-      </div>
-
-      <div class="warn-box">
-        <div class="warn-icon">!</div>
-        <p><strong>Importante:</strong> nunca abra o arquivo <span class="mono">.7z</span> direto no emulador. Extraia primeiro para obter o <span class="mono">.ISO</span> — é o único formato que o AetherSX2 reconhece.</p>
+        <div class="step-title">Aplique como papel de parede</div>
+        <div class="step-body">Salve a imagem escolhida na galeria e defina como papel de parede normalmente, do jeito que você já faz hoje.</div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="final-cta" id="comprar">
-  <h2>Pronto pra ligar<br><span>seu PS2 de bolso?</span></h2>
-  <p>Acesso liberado na hora. Suporte pra qualquer dúvida na instalação.</p>
+  <h2>Sua tela merece<br><span>um upgrade de mapa.</span></h2>
+  <p>Pacote completo, acesso liberado na hora da compra.</p>
   <div class="hero-ctas">
-    <a href="#" class="btn-primary">Comprar acesso ao XGGBOX →</a>
+    <a href="#" class="btn-primary">Baixar pacote de wallpapers →</a>
   </div>
 </section>
 
 <footer>
-  XGGBOX — GUIA DE INSTALAÇÃO E BIBLIOTECA · NÃO AFILIADO À SONY INTERACTIVE ENTERTAINMENT
+  XGGBOX WALLPAPERS — COLEÇÃO GTA BRASIL · CONTEÚDO FAN-MADE, NÃO OFICIAL
 </footer>
 
 </body>
