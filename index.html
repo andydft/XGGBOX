@@ -5,6 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GTA Brasil — O GTA com a cara do Brasil</title>
 <!-- PIXELS: cole aqui os scripts de pixel (Meta/TikTok/Google) quando enviar -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1748147113004022');
+fbq('init', '1546606857134367');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1748147113004022&ev=PageView&noscript=1"
+/></noscript>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1546606857134367&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+
 <!-- CHECKOUT LINKS: já inseridos nos 2 botões de plano (PerfectPay R$5 e R$15) -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -324,19 +347,6 @@
   </div>
 </section>
 
-<section style="padding-top:0;">
-  <div class="trust-strip">
-    <div class="trust-item">
-      <div class="trust-num">100%</div>
-      <div class="trust-label">PT-BR dublado</div>
-    </div>
-    <div class="trust-item">
-      <div class="trust-num">24h</div>
-      <div class="trust-label">Suporte dedicado</div>
-    </div>
-  </div>
-</section>
-
 <section id="planos">
   <div class="section-eyebrow">Planos</div>
   <h2 class="section-title">Escolha só o GTA Brasil ou leve o pacote completo.</h2>
@@ -352,7 +362,7 @@
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Entrega imediata</li>
       </ul>
       <!-- CHECKOUT_LINK: plano-basico -->
-      <a href="https://checkout.perfectpay.com.br/pay/PPU38CQEBND" class="btn-ghost">Quero só o GTA Brasil →</a>
+      <a href="https://checkout.perfectpay.com.br/pay/PPU38CQEBND" class="btn-ghost" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:5.00,currency:'BRL',content_name:'GTA Brasil - Plano Basico'});}">Quero só o GTA Brasil →</a>
     </div>
 
     <div class="plan-card highlight">
@@ -370,7 +380,7 @@
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Tutorial completo incluso</li>
       </ul>
       <!-- CHECKOUT_LINK: plano-completo -->
-      <a href="https://go.perfectpay.com.br/PPU38CQEBSO" class="btn-primary">Quero o pacote completo →</a>
+      <a href="https://go.perfectpay.com.br/PPU38CQEBSO" class="btn-primary" onclick="if(window.fbq){fbq('track','InitiateCheckout',{value:15.00,currency:'BRL',content_name:'GTA Brasil - Pacote Completo'});}">Quero o pacote completo →</a>
     </div>
   </div>
 </section>
